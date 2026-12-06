@@ -4,11 +4,12 @@
   const QUESTIONS = window.DEMOL_QUESTIONS || [];
   const CONFIG = window.DEMOL_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const sections = ['start', 'quiz', 'review', 'done'];
+  const sections = ['start', 'photoStep', 'quiz', 'review', 'done'];
   let current = 0;
   let participantName = '';
   let photoDataUrl = '';
   let photoFileName = '';
+  let verifiedAccessCode = '';
   const answers = Array(QUESTIONS.length).fill('');
 
   function show(id) {
@@ -160,18 +161,23 @@
     $('photoPreview').classList.add('hidden');
     photoDataUrl = '';
     photoFileName = '';
+    $('photoMsg').classList.add('hidden');
     if (!file) return;
+
     const acceptedPhotoTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     if (!acceptedPhotoTypes.includes(file.type)) {
-      setMessage('startMsg', 'Gebruik een JPG-, PNG-, GIF- of WEBP-foto. HEIC-foto’s kun je eerst als JPG exporteren.');
+      setMessage('photoMsg', 'Gebruik een JPG-, PNG-, GIF- of WEBP-foto. HEIC-foto’s kun je eerst als JPG exporteren.');
       $('photoInput').value = '';
       return;
     }
     if (file.size > 4 * 1024 * 1024) {
-      setMessage('startMsg', 'De foto is groter dan 4 MB. Kies een kleinere foto.');
+      setMessage('photoMsg', 'De foto is groter dan 4 MB. Kies een kleinere foto.');
       $('photoInput').value = '';
       return;
     }
+
+    $('photoContinueBtn').disabled = true;
+    setMessage('photoMsg', 'Foto wordt ingeladen…', false);
     try {
       photoDataUrl = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -182,9 +188,13 @@
       photoFileName = file.name;
       $('photoPreview').src = photoDataUrl;
       $('photoPreview').classList.remove('hidden');
-      $('startMsg').classList.add('hidden');
+      $('photoMsg').classList.add('hidden');
     } catch (error) {
-      setMessage('startMsg', error.message);
+      photoDataUrl = '';
+      photoFileName = '';
+      setMessage('photoMsg', error.message);
+    } finally {
+      $('photoContinueBtn').disabled = false;
     }
   });
 
@@ -194,7 +204,6 @@
     const accessCode = $('accessCode').value.trim();
     $('startMsg').classList.add('hidden');
     if (!participantName) return setMessage('startMsg', 'Vul je naam in.');
-    if (!photoDataUrl) return setMessage('startMsg', 'Upload eerst een foto.');
     if (!/^\d{4}$/.test(accessCode)) return setMessage('startMsg', 'Vul de toegangscode van 4 cijfers in.');
 
     button.disabled = true;
@@ -202,18 +211,38 @@
     try {
       const valid = await verifyAccessCode(accessCode);
       if (!valid) {
+        verifiedAccessCode = '';
         setMessage('startMsg', 'De toegangscode is niet correct.');
         return;
       }
-      current = 0;
-      show('quiz');
-      renderQuestion();
+      verifiedAccessCode = accessCode;
+      $('photoParticipant').textContent = `Bedankt, ${participantName}. Je code is juist. Voeg nu je foto toe en daarna start vraag 1.`;
+      $('photoMsg').classList.add('hidden');
+      show('photoStep');
     } catch (error) {
+      verifiedAccessCode = '';
       setMessage('startMsg', error.message);
     } finally {
       button.disabled = false;
-      button.textContent = 'Start vragenlijst →';
+      button.textContent = 'Controleer code en verder →';
     }
+  });
+
+  $('backToStartBtn').addEventListener('click', () => {
+    verifiedAccessCode = '';
+    show('start');
+  });
+
+  $('photoContinueBtn').addEventListener('click', () => {
+    $('photoMsg').classList.add('hidden');
+    if (!photoDataUrl) return setMessage('photoMsg', 'Upload eerst een foto om verder te gaan.');
+    if (!verifiedAccessCode) {
+      show('start');
+      return setMessage('startMsg', 'Controleer eerst opnieuw je toegangscode.');
+    }
+    current = 0;
+    show('quiz');
+    renderQuestion();
   });
 
   $('prev').addEventListener('click', () => {
@@ -251,7 +280,7 @@
 
     const payload = {
       requestId: makeRequestId(),
-      accessCode: $('accessCode').value.trim(),
+      accessCode: verifiedAccessCode,
       name: participantName,
       website: $('website').value.trim(),
       photo: { fileName: photoFileName, dataUrl: photoDataUrl },

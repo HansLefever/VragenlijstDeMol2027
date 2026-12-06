@@ -52,21 +52,20 @@ STAP 4 - WEBSITE BIJWERKEN OP GITHUB PAGES
 ------------------------------------------
 Upload/commit deze bestanden naar de root van je bestaande GitHub Pages-repository:
 - index.html
-- questions.js
-- config.js
 - app.js
-- admin.html (optioneel; link naar je eigen Google Drive)
 
-Je hoeft Code.gs NIET op GitHub te zetten. Dat bestand hoort alleen in Google Apps Script. README_INSTALLATIE.txt mag je lokaal bewaren.
+De andere websitebestanden (questions.js, config.js en admin.html) blijven ongewijzigd en mogen blijven staan.
+Je hoeft Code.gs NIET opnieuw te publiceren: deze aanpassing verandert alleen de volgorde van de stappen op de website. Dat bestand hoort alleen in Google Apps Script. README_INSTALLATIE.txt mag je lokaal bewaren.
 
 STAP 5 - TESTEN
 ---------------
 1. Open de deelnemerspagina in een privé/incognitovenster.
-2. Vul een naam in, kies een JPG-, PNG-, GIF- of WEBP-foto van maximaal 4 MB en gebruik toegangscode 5594.
-3. Vul alle 30 vragen in en verstuur de inzending.
-4. Controleer of een nieuwe rij verschijnt in het tabblad 'Inzendingen'.
-5. Controleer het tabblad 'Vragen' voor alle vraagteksten en antwoordopties.
-6. Controleer de Google Drive-map 'De Mol 2027 - Foto uploads' en je mailbox.
+2. Vul je naam en toegangscode 5594 in. De code wordt gecontroleerd door Google Apps Script.
+3. Na een correcte code verschijnt een afzonderlijke stap om een JPG-, PNG-, GIF- of WEBP-foto van maximaal 4 MB te uploaden.
+4. Klik op 'Start vraag 1' en vul alle 30 vragen in. Controleer en verstuur de inzending.
+5. Controleer of een nieuwe rij verschijnt in het tabblad 'Inzendingen'.
+6. Controleer het tabblad 'Vragen' voor alle vraagteksten en antwoordopties.
+7. Controleer de Google Drive-map 'De Mol 2027 - Foto uploads' en je mailbox.
 
 WAT WORDT OPGESLAGEN?
 ---------------------

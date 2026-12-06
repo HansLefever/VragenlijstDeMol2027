@@ -25,18 +25,29 @@
         <input id="participantName" type="text" autocomplete="name" maxlength="100" placeholder="Je naam">
       </div>
       <div class="field">
-        <label for="photoInput">Foto uploaden</label>
-        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
-        <div class="small">Kies een JPG-, PNG-, GIF- of WEBP-foto waarop je duidelijk herkenbaar bent. Maximaal 4 MB.</div>
-        <img id="photoPreview" class="photoPreview hidden" alt="Voorbeeld van gekozen foto">
-      </div>
-      <div class="field">
         <label for="accessCode">Toegangscode</label>
         <input id="accessCode" type="password" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="4 cijfers">
       </div>
       <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <button id="startBtn" class="btn primary full">Start vragenlijst →</button>
+      <button id="startBtn" class="btn primary full">Controleer code en verder →</button>
       <div id="startMsg" class="msg error hidden" role="alert"></div>
+    </section>
+
+    <section id="photoStep" class="card hidden">
+      <div class="eyebrow">Stap 2 · Foto uploaden</div>
+      <h2>Voeg je foto toe</h2>
+      <p id="photoParticipant" class="muted"></p>
+      <p class="small">Kies een JPG-, PNG-, GIF- of WEBP-foto waarop je duidelijk herkenbaar bent. Maximaal 4 MB. Je foto wordt samen met je antwoorden bewaard.</p>
+      <div class="field">
+        <label for="photoInput">Jouw foto</label>
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+        <img id="photoPreview" class="photoPreview hidden" alt="Voorbeeld van gekozen foto">
+      </div>
+      <div id="photoMsg" class="msg error hidden" role="alert"></div>
+      <div class="row" style="margin-top:20px">
+        <button id="backToStartBtn" class="btn secondary">← Naam/code aanpassen</button>
+        <button id="photoContinueBtn" class="btn primary">Start vraag 1 →</button>
+      </div>
     </section>
 
     <section id="quiz" class="card hidden">
