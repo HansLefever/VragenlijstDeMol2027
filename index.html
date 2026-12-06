@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071008">
+  <title>De Mol 2027 · Vragenlijst</title>
+  <style>
+    :root{color-scheme:dark;--green:#85d148;--green2:#b8e889;--bg:#060906;--panel:#101710;--border:#2b3b2b;--muted:#a6b0a1;--gold:#e5c27a}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,rgba(133,209,72,.19),transparent 42%),var(--bg);color:#f5f7f2;font-family:Arial,Helvetica,sans-serif}
+    .wrap{width:min(94%,760px);margin:auto;padding:22px 0 42px}.brand{display:flex;align-items:center;gap:12px;color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:.22em;font-size:.8rem}.finger{width:34px;height:34px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;font-size:1.15rem}.card{margin-top:17px;background:linear-gradient(145deg,rgba(18,27,18,.98),rgba(9,14,9,.98));border:1px solid var(--border);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #0009}.eyebrow{color:var(--green);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.02;margin:12px 0}h2{font-size:clamp(1.35rem,5vw,2rem);line-height:1.2;margin:13px 0}.muted{color:var(--muted);line-height:1.55}.small{font-size:.86rem;color:var(--muted);line-height:1.45}.field{margin:17px 0}.field label{display:block;font-weight:700;margin-bottom:8px}.field input,.field textarea{width:100%;padding:14px 15px;border-radius:13px;border:1px solid #354535;background:#080e08;color:#fff;font:inherit;min-height:50px}.field input[type=file]{padding:11px}.field textarea{min-height:150px;resize:vertical;line-height:1.45}.field input:focus,.field textarea:focus{outline:2px solid var(--green);outline-offset:1px}.btn{border:0;border-radius:13px;padding:15px 19px;font:inherit;font-weight:900;min-height:50px;cursor:pointer}.primary{background:var(--green);color:#0a1208}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:#1b281b;color:#f5f7f2;border:1px solid #354535}.full{width:100%;margin-top:13px}.row{display:flex;gap:10px;justify-content:space-between}.row .btn{flex:1}.hidden{display:none!important}.msg{margin-top:15px;padding:12px 14px;border:1px solid #526b42;border-radius:12px;background:#172417;line-height:1.45}.error{border-color:#9c4a4a;background:#2a1515}.progressTop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.88rem}.progress{height:7px;background:#243024;border-radius:9px;overflow:hidden;margin:13px 0 20px}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .2s}.option{display:flex;gap:12px;align-items:flex-start;padding:15px;background:#0b110b;border:1px solid #2b3a2b;border-radius:14px;cursor:pointer;line-height:1.4}.option+.option{margin-top:10px}.option.selected{border-color:var(--green);background:#152215}.option input{accent-color:var(--green);margin-top:3px;flex:0 0 auto}.letter{font-weight:900;color:var(--green);min-width:20px}.photoPreview{max-width:180px;max-height:180px;border-radius:14px;border:1px solid var(--border);display:block;margin-top:12px;object-fit:cover}.checkline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.87rem}.checkline input{accent-color:var(--green)}.summary{max-height:45vh;overflow:auto;border:1px solid var(--border);border-radius:14px;padding:10px 14px}.summary p{margin:10px 0;line-height:1.4}.summary strong{color:var(--green)}.success{font-size:3rem;color:var(--green)}.foot{text-align:center;color:#71806e;font-size:.78rem;margin-top:18px}.honeypot{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+    @media(max-width:520px){.row{flex-direction:column-reverse}.row .btn{width:100%}.card{border-radius:17px}.brand{letter-spacing:.14em}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><span class="finger">◉</span><span>De Mol 2027 · Vertrouwelijk</span></div>
+
+    <section id="start" class="card">
+      <div class="eyebrow">Een nieuw jaar · een nieuw mysterie</div>
+      <h1>De Mol<br><span style="color:var(--green)">2027</span></h1>
+      <p class="muted">Welkom! Vul deze vragenlijst zo eerlijk en spontaan mogelijk in. Je antwoorden worden bewaard in de Google Spreadsheet van de organisator. Je foto wordt opgeslagen in diens Google Drive-map. De organisator ontvangt de antwoorden ook per e-mail.</p>
+      <div class="field">
+        <label for="participantName">Naam</label>
+        <input id="participantName" type="text" autocomplete="name" maxlength="100" placeholder="Je naam">
+      </div>
+      <div class="field">
+        <label for="photoInput">Foto uploaden</label>
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+        <div class="small">Kies een JPG-, PNG-, GIF- of WEBP-foto waarop je duidelijk herkenbaar bent. Maximaal 4 MB.</div>
+        <img id="photoPreview" class="photoPreview hidden" alt="Voorbeeld van gekozen foto">
+      </div>
+      <div class="field">
+        <label for="accessCode">Toegangscode</label>
+        <input id="accessCode" type="password" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="4 cijfers">
+      </div>
+      <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button id="startBtn" class="btn primary full">Start vragenlijst →</button>
+      <div id="startMsg" class="msg error hidden" role="alert"></div>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div class="progressTop"><span id="participantLabel"></span><strong id="counter">Vraag 1 / 30</strong></div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="eyebrow" id="qno">Vraag 1</div>
+      <h2 id="question"></h2>
+      <div id="options"></div>
+      <div id="openWrap" class="field hidden"><textarea id="openAnswer" maxlength="4000" placeholder="Typ hier je antwoord..."></textarea></div>
+      <div id="quizMsg" class="msg error hidden" role="alert"></div>
+      <div class="row" style="margin-top:20px"><button id="prev" class="btn secondary">← Vorige</button><button id="next" class="btn primary">Volgende →</button></div>
+    </section>
+
+    <section id="review" class="card hidden">
+      <div class="eyebrow">Bijna klaar</div><h2>Controleer je inzending</h2>
+      <p class="muted">Je hebt alle 30 vragen ingevuld. Wanneer je verzendt, worden je antwoorden in Google Sheets opgeslagen en ontvangt de organisator een e-mail.</p>
+      <div id="reviewText" class="summary"></div>
+      <div id="submitMsg" class="msg hidden" role="status"></div>
+      <div class="row" style="margin-top:18px"><button id="backBtn" class="btn secondary">← Antwoorden aanpassen</button><button id="submitBtn" class="btn primary">Verstuur antwoorden</button></div>
+    </section>
+
+    <section id="done" class="card hidden" style="text-align:center">
+      <div class="success">✓</div><div class="eyebrow">Inzending ontvangen</div><h2>Bedankt voor je deelname!</h2>
+      <p id="doneText" class="muted">Je antwoorden zijn goed bewaard. Je kan deze pagina nu sluiten.</p>
+    </section>
+    <div class="foot">De Mol 2027 · Alle antwoorden zijn vertrouwelijk</div>
+  </main>
+  <script src="questions.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
