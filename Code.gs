@@ -3,7 +3,7 @@
  * Deploy as a Web App: Execute as you, access: Anyone.
  */
 const ACCESS_CODE = '5594'; // Nieuwe willekeurige toegangscode
-const ADMIN_EMAIL = 'VUL_HIER_JE_EMAILADRES_IN'; // Vervang dit door het e-mailadres waarop je inzendingen wilt ontvangen.
+const ADMIN_EMAIL = 'hans.lefever@telenet.be';
 const SPREADSHEET_NAME = 'De Mol 2027 - Inzendingen';
 const PHOTO_FOLDER_NAME = 'De Mol 2027 - Foto uploads';
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
