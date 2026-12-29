@@ -31,11 +31,11 @@ window.DEMOL_QUESTIONS = [
   },
   {
     type: "mc",
-    vraag: "Als je als Mol een foutje maakt en bijna door de mand valt, hoe reageren ze dan?",
+    vraag: "Als je als Mol een foutje maakt en bijna door de mand valt, hoe reageer je dan?",
     A: "direct de aanval inzetten: \"Waarom beschuldig jij mij? Jij doet zelf super vaag!\"",
     B: "heel hard in de lach schieten en doen alsof het een grapje was.",
     C: "volledig bevriezen met een heel ongemakkelijke pokerface.",
-    D: "de schuld direct afschuiven op de alcohol of de vermoeidheid van het afgelopen jaar."
+    D: "de schuld direct afschuiven op de vermoeidheid."
   },
   {
     type: "open",
@@ -54,8 +54,12 @@ window.DEMOL_QUESTIONS = [
     D: "familie of vrienden verwennen"
   },
   {
-    type: "open",
-    vraag: "Wanneer voel jij je op je allerbest en meest energieke momenten?"
+    type: "mc",
+    vraag: "Wanneer voel jij je op je allerbest?",
+    A: "'s Ochtens",
+    B: "Overdag",
+    C: "'s Avonds",
+    D: "'s nachts"
   },
   {
     type: "open",
@@ -81,8 +85,8 @@ window.DEMOL_QUESTIONS = [
     type: "mc",
     vraag: "Waarmee begint jouw ideale dag ?",
     A: "op snooze duwen",
-    B: "koffie !",
-    C: "e-mails nakijken",
+    B: "Stevig ontbijt",
+    C: "werk: e-mails nakijken",
     D: "socials nakijken (insta, fb)"
   },
   {
